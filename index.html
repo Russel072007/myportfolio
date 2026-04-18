@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marc Russel P. Herbas | Web Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        dark: {
+                            900: '#0a0a0f',
+                            800: '#12121a',
+                            700: '#1a1a2e',
+                            600: '#252542',
+                        },
+                        accent: {
+                            purple: '#8b5cf6',
+                            cyan: '#06b6d4',
+                            pink: '#ec4899',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'typing': 'typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite',
+                        'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        typing: {
+                            'from': { width: '0' },
+                            'to': { width: '100%' },
+                        },
+                        'blink-caret': {
+                            'from, to': { borderColor: 'transparent' },
+                            '50%': { borderColor: '#8b5cf6' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '1', boxShadow: '0 0 20px rgba(139, 92, 246, 0.5)' },
+                            '50%': { opacity: '.8', boxShadow: '0 0 40px rgba(139, 92, 246, 0.8)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark-900 text-gray-100 font-sans antialiased overflow-x-hidden">
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="text-6xl font-bold gradient-text mb-4" id="loader-percentage">0%</div>
+        <div class="w-64 h-1 bg-dark-700 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-accent-purple to-accent-cyan rounded-full" id="loader-bar" style="width: 0%"></div>
+        </div>
+        <p class="mt-4 text-gray-400 font-mono text-sm">Loading Portfolio...</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="glass-strong rounded-full px-6 py-3 flex items-center justify-between">
+                <a href="#home" class="text-xl font-bold gradient-text tracking-tight">MRH.</a>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-sm font-medium text-gray-300 hover:text-white">Home</a>
+                    <a href="#about" class="nav-link text-sm font-medium text-gray-300 hover:text-white">About</a>
+                    <a href="#skills" class="nav-link text-sm font-medium text-gray-300 hover:text-white">Skills</a>
+                    <a href="#projects" class="nav-link text-sm font-medium text-gray-300 hover:text-white">Projects</a>
+                    <a href="#contact" class="nav-link text-sm font-medium text-gray-300 hover:text-white">Contact</a>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden mt-2 glass-strong rounded-2xl mx-4 p-4">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="text-sm font-medium text-gray-300 hover:text-white py-2">Home</a>
+                <a href="#about" class="text-sm font-medium text-gray-300 hover:text-white py-2">About</a>
+                <a href="#skills" class="text-sm font-medium text-gray-300 hover:text-white py-2">Skills</a>
+                <a href="#projects" class="text-sm font-medium text-gray-300 hover:text-white py-2">Projects</a>
+                <a href="#contact" class="text-sm font-medium text-gray-300 hover:text-white py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Anime Background -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center px-6 pt-20 z-10 overflow-hidden">
+        <div class="anime-bg">
+            <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/43540f45-280c-4c78-af85-38632715b2c7/djtor0l-82e661e9-e8fe-4fd0-9da6-5851d2c8893f.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi80MzU0MGY0NS0yODBjLTRjNzgtYWY4NS0zODYzMjcxNWIyYzcvZGp0b3IwbC04MmU2NjFlOS1lOGZlLTRmZDAtOWRhNi01ODUxZDJjODg5M2YucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.7rSqSdPCfSB94h31lsbicow1ZLMQaPEKUR8-ihjuPLk" 
+                 alt="Anime Background">
+            <div class="anime-overlay"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="order-2 md:order-1 text-center md:text-left reveal active">
+                <div class="inline-block mb-4 px-4 py-1.5 rounded-full glass text-xs font-mono text-accent-cyan border border-accent-cyan/30">
+                    <i class="fas fa-circle text-[8px] mr-2 animate-pulse"></i>BSIT Student
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight drop-shadow-lg">
+                    Marc Russel <br>
+                    <span class="gradient-text">P. Herbas</span>
+                </h1>
+                
+                <div class="h-12 mb-8">
+                    <p class="text-xl md:text-2xl text-gray-200 font-light drop-shadow-md">
+                        <span id="typing-text" class="typing-container font-mono text-accent-purple"></span>
+                    </p>
+                </div>
+                
+                <p class="text-gray-200 mb-8 max-w-lg mx-auto md:mx-0 leading-relaxed drop-shadow-md">
+                    Aspiring Web Developer & Bachelor of Science in Information Technology student crafting modern, responsive, and user-centric digital experiences.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#projects" class="group relative px-8 py-4 bg-gradient-to-r from-accent-purple to-accent-cyan rounded-full font-semibold text-white overflow-hidden transition-all hover:scale-105 glow-purple">
+                        <span class="relative z-10">View My Work</span>
+                        <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                    </a>
+                    <a href="#contact" class="px-8 py-4 glass rounded-full font-semibold text-white hover:bg-white/10 transition-all border border-white/20">
+                        Get In Touch
+                    </a>
+                </div>
+
+                <div class="mt-12 flex items-center justify-center md:justify-start space-x-6 text-gray-300">
+                    <a href="#" class="hover:text-accent-purple transition-colors"><i class="fab fa-github text-2xl"></i></a>
+                    <a href="#" class="hover:text-accent-cyan transition-colors"><i class="fab fa-linkedin text-2xl"></i></a>
+                    <a href="#" class="hover:text-accent-pink transition-colors"><i class="fab fa-twitter text-2xl"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fab fa-dribbble text-2xl"></i></a>
+                </div>
+            </div>
+
+            <div class="order-1 md:order-2 flex justify-center reveal active">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-accent-purple to-accent-cyan rounded-full blur-3xl opacity-20 animate-pulse"></div>
+                    <div class="profile-frame float">
+                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden bg-dark-800 relative">
+                            <img src="https://scontent.fcrk3-1.fna.fbcdn.net/v/t39.30808-6/637930529_122112993483196865_7607808363438402969_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeExubqLLbYHYDzdd-04MkIC0t2cWq4tie3S3Zxari2J7aw0wZVyuEOv_36XDjXtWMXF7hLSwWCxv6xTeZ2_Recy&_nc_ohc=JdtEmm1Dm8EQ7kNvwEOfr9P&_nc_oc=AdrEExXYKkenvagF-doG62Nrr5jlxkUki9BpKji02agJKZ64fy3HRJ9bmvlszX8r0G4&_nc_zt=23&_nc_ht=scontent.fcrk3-1.fna&_nc_gid=vQ32HG30NyY2qdnfAW3S9g&_nc_ss=7a3a8&oh=00_Af1kUOHrwB-WHL_Bm50FpsTTQbNLt1mz6grLJi5WFAmo9w&oe=69E89C3A" 
+                                 alt="Marc Russel P. Herbas" 
+                                 class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                    </div>
+                    <div class="absolute -top-4 -right-4 glass px-4 py-2 rounded-full text-sm font-medium animate-bounce" style="animation-delay: 0.5s">
+                        <i class="fas fa-code text-accent-cyan mr-2"></i>Developer
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 glass px-4 py-2 rounded-full text-sm font-medium animate-bounce" style="animation-delay: 1s">
+                        <i class="fas fa-graduation-cap text-accent-purple mr-2"></i>BSIT
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce z-10">
+            <a href="#about" class="text-gray-300 hover:text-white transition-colors">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative py-24 px-6 z-10 overflow-hidden">
+        <div class="anime-bg">
+            <img src="https://wallpapers.com/images/hd/ling-ml-stylish-street-punk-skin-fwk6h63l1tbv6ddv.jpg" 
+                 alt="Anime City">
+            <div class="absolute inset-0 bg-dark-900/80"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 drop-shadow-lg">About <span class="gradient-text">Me</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-accent-purple to-accent-cyan mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-accent-purple/20 to-accent-cyan/20 rounded-3xl blur-2xl"></div>
+                        <div class="relative glass-card rounded-3xl p-2">
+                            <img src="https://scontent.fcrk3-1.fna.fbcdn.net/v/t39.30808-6/671971579_122122095585196865_8913955631382532320_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeGcI2AJbVOc9H2R3DIYQAwxtGXz98BlH9a0ZfP3wGUf1ug97yULXm8oG4revYMNxtIhnPhOlsvvw-EFeDZHxKsF&_nc_ohc=6SmLVtIAZewQ7kNvwFAxsLH&_nc_oc=AdqNdmbhM9GyVMCxQO-DTZRVQLQXaHpoHPzpirRQcXvhnP9xcKlPIRvfVX_gvnShK6o&_nc_zt=23&_nc_ht=scontent.fcrk3-1.fna&_nc_gid=ZqXdx1gbPXMyhDnSuUILiQ&_nc_ss=7a3a8&oh=00_Af2QXS09mu9vHa2eNfUvYbtkHUCbiDz0ByvArIhMu3n3gQ&oe=69E8BD6A" 
+                                 alt="Workspace" 
+                                 class="rounded-2xl w-full object-cover h-80 md:h-96">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal">
+                    <h3 class="text-2xl font-bold mb-4 text-white drop-shadow-md">Hello! I'm Marc Russel</h3>
+                    <p class="text-gray-200 mb-6 leading-relaxed drop-shadow">
+                        I'm a passionate Bachelor of Science in Information Technology student at 19 years old, with a strong foundation in web development. 
+                        My journey in tech started with a curiosity about how websites work, which evolved into a 
+                        deep passion for creating beautiful, functional digital experiences.
+                    </p>
+                    <p class="text-gray-200 mb-8 leading-relaxed drop-shadow">
+                        I specialize in modern frontend technologies and enjoy solving complex problems through 
+                        clean, efficient code. When I'm not coding, you'll find me exploring new design trends 
+                        or contributing to open-source projects.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="glass p-4 rounded-2xl text-center hover:border-accent-purple/50 transition-colors">
+                            <i class="fas fa-user text-accent-purple text-2xl mb-2"></i>
+                            <p class="text-xs text-gray-300 uppercase tracking-wider">Name</p>
+                            <p class="font-semibold text-white">Marc Russel P. Herbas</p>
+                        </div>
+                        <div class="glass p-4 rounded-2xl text-center hover:border-accent-cyan/50 transition-colors">
+                            <i class="fas fa-calendar text-accent-cyan text-2xl mb-2"></i>
+                            <p class="text-xs text-gray-300 uppercase tracking-wider">Age</p>
+                            <p class="font-semibold text-white">19 Years</p>
+                        </div>
+                        <div class="glass p-4 rounded-2xl text-center hover:border-accent-pink/50 transition-colors">
+                            <i class="fas fa-briefcase text-accent-pink text-2xl mb-2"></i>
+                            <p class="text-xs text-gray-300 uppercase tracking-wider">Course</p>
+                            <p class="font-semibold text-white">BS Information Technology</p>
+                        </div>
+                        <div class="glass p-4 rounded-2xl text-center hover:border-accent-purple/50 transition-colors">
+                            <i class="fas fa-map-marker-alt text-accent-purple text-2xl mb-2"></i>
+                            <p class="text-xs text-gray-300 uppercase tracking-wider">Location</p>
+                            <p class="font-semibold text-white">Guimba, Nueva Ecija</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="relative py-24 px-6 z-10 overflow-hidden">
+        <div class="anime-bg">
+            <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/dafa553e-a735-4c36-81d9-125e54aa2943/djwq2pq-f27533f2-00f7-4d35-b25e-09e40e15a008.jpg/v1/fill/w_1193,h_670,q_70,strp/ling_mobile_legends_lord_shen_splash_art_by_k1ng011011_djwq2pq-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MjMwMiIsInBhdGgiOiIvZi9kYWZhNTUzZS1hNzM1LTRjMzYtODFkOS0xMjVlNTRhYTI5NDMvZGp3cTJwcS1mMjc1MzNmMi0wMGY3LTRkMzUtYjI1ZS0wOWU0MGUxNWEwMDguanBnIiwid2lkdGgiOiI8PTQwOTYifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.amgKlncQFixND4EzOHtyGctey0CaBYrkeg7Tyf-z-eY" 
+                 alt="Anime Scenery">
+            <div class="absolute inset-0 bg-dark-900/85"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 drop-shadow-lg">Technical <span class="gradient-text">Skills</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-accent-purple to-accent-cyan mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto drop-shadow">Technologies and tools I use to bring ideas to life</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div class="space-y-6 reveal">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center text-white drop-shadow">
+                        <i class="fas fa-laptop-code text-accent-purple mr-3"></i>
+                        Core Technologies
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="glass p-4 rounded-2xl">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-white">HTML5 &amp; CSS3</span>
+                                <span class="text-accent-cyan font-mono">95%</span>
+                            </div>
+                            <div class="h-2 bg-dark-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-accent-purple to-accent-cyan rounded-full progress-bar" style="width: 0%" data-width="95%"></div>
+                            </div>
+                        </div>
+
+                        <div class="glass p-4 rounded-2xl">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-white">JavaScript (ES6+)</span>
+                                <span class="text-accent-cyan font-mono">85%</span>
+                            </div>
+                            <div class="h-2 bg-dark-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-accent-purple to-accent-cyan rounded-full progress-bar" style="width: 0%" data-width="85%"></div>
+                            </div>
+                        </div>
+
+                        <div class="glass p-4 rounded-2xl">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-white">React.js</span>
+                                <span class="text-accent-cyan font-mono">80%</span>
+                            </div>
+                            <div class="h-2 bg-dark-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-accent-purple to-accent-cyan rounded-full progress-bar" style="width: 0%" data-width="80%"></div>
+                            </div>
+                        </div>
+
+                        <div class="glass p-4 rounded-2xl">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-white">Tailwind CSS</span>
+                                <span class="text-accent-cyan font-mono">90%</span>
+                            </div>
+                            <div class="h-2 bg-dark-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-accent-purple to-accent-cyan rounded-full progress-bar" style="width: 0%" data-width="90%"></div>
+                            </div>
+                        </div>
+
+                        <div class="glass p-4 rounded-2xl">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-white">Node.js</span>
+                                <span class="text-accent-cyan font-mono">75%</span>
+                            </div>
+                            <div class="h-2 bg-dark-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-accent-purple to-accent-cyan rounded-full progress-bar" style="width: 0%" data-width="75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6 reveal">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center text-white drop-shadow">
+                        <i class="fas fa-tools text-accent-cyan mr-3"></i>
+                        Tools &amp; Workflow
+                    </h3>
+                    
+                    <div class="grid grid-cols-3 gap-4 mb-8">
+                        <div class="glass p-4 rounded-2xl text-center hover:scale-105 transition-transform">
+                            <i class="fab fa-git-alt text-3xl text-accent-pink mb-2"></i>
+                            <p class="text-xs text-gray-300">Git</p>
+                        </div>
+                        <div class="glass p-4 rounded-2xl text-center hover:scale-105 transition-transform">
+                            <i class="fas fa-code text-3xl text-accent-cyan mb-2"></i>
+                            <p class="text-xs text-gray-300">VS Code</p>
+                        </div>
+                        <div class="glass p-4 rounded-2xl text-center hover:scale-105 transition-transform">
+                            <i class="fab fa-figma text-3xl text-accent-purple mb-2"></i>
+                            <p class="text-xs text-gray-300">Figma</p>
+                        </div>
+                        <div class="glass p-4 rounded-2xl text-center hover:scale-105 transition-transform">
+                            <i class="fab fa-npm text-3xl text-accent-pink mb-2"></i>
+                            <p class="text-xs text-gray-300">NPM</p>
+                        </div>
+                        <div class="glass p-4 rounded-2xl text-center hover:scale-105 transition-transform">
+                            <i class="fab fa-github text-3xl text-white mb-2"></i>
+                            <p class="text-xs text-gray-300">GitHub</p>
+                        </div>
+                        <div class="glass p-4 rounded-2xl text-center hover:scale-105 transition-transform">
+                            <i class="fas fa-terminal text-3xl text-accent-cyan mb-2"></i>
+                            <p class="text-xs text-gray-300">CLI</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-strong rounded-3xl p-6">
+                        <h4 class="text-lg font-semibold mb-4 text-center text-white">Quick Stats</h4>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <p class="text-3xl font-bold gradient-text">0+</p>
+                                <p class="text-xs text-gray-300 mt-1">Projects</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold gradient-text">2+</p>
+                                <p class="text-xs text-gray-300 mt-1">Years Exp</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold gradient-text">100%</p>
+                                <p class="text-xs text-gray-300 mt-1">Commitment</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="relative py-24 px-6 z-10 overflow-hidden">
+        <div class="anime-bg">
+            <img src="https://cdn.wallpapersafari.com/59/55/vHYqSx.jpg" 
+                 alt="Anime Night City">
+            <div class="absolute inset-0 bg-dark-900/90"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 drop-shadow-lg">Featured <span class="gradient-text">Projects</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-accent-purple to-accent-cyan mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto drop-shadow">A selection of my recent work and personal projects</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card rounded-3xl overflow-hidden group reveal">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://scontent.fcrk3-1.fna.fbcdn.net/v/t39.30808-6/672681787_122122094481196865_5431569188782799557_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeHXOhD-8v1400uS2BKhH5tHbJcN0IW-oJlslw3Qhb6gmWuMfwuWwvMoE3nIAiTour8F_ZaZ2RnWquGRZJ3Du-lb&_nc_ohc=x8iqrLG9XccQ7kNvwF3s0Gx&_nc_oc=AdpVp5eOQyGoBhoH3JWzmxtwKnY-uvOuOzZAAfeHW65JLmTsIZOT2Up9vywm04kwPo0&_nc_zt=23&_nc_ht=scontent.fcrk3-1.fna&_nc_gid=ogZUQotYS1qE4h2VNdAgOw&_nc_ss=7a3a8&oh=00_Af0_0rMhnxNDO5UPrVRnIHxDfYxKil7g4Q4wrtpGrMH7Xw&oe=69E89A36" 
+                             alt="No.9 Nueva Ecija" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-60"></div>
+                        <div class="absolute top-4 right-4 glass px-3 py-1 rounded-full text-xs font-medium text-accent-cyan">
+                            Nueva Ecija no.9
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-white group-hover:text-accent-purple transition-colors">Nueva Ecija no.9</h3>
+                        <p class="text-gray-300 text-sm mb-4 line-clamp-2">
+                            Number nine in Nueva Ecija(LING).
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">React</span>
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">Node.js</span>
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">MongoDB</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="flex-1 text-center py-2 rounded-full bg-accent-purple/20 text-accent-purple text-sm font-medium hover:bg-accent-purple/30 transition-colors">
+                                <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                            </a>
+                            <a href="#" class="flex-1 text-center py-2 rounded-full glass text-gray-200 text-sm font-medium hover:bg-white/10 transition-colors">
+                                <i class="fab fa-github mr-2"></i>Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl overflow-hidden group reveal">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://scontent.fcrk3-4.fna.fbcdn.net/v/t39.30808-6/671699815_122122094055196865_910087229970041191_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeH8rbStWZkmXYkkkYSlunhJGP__rKte71wY__-sq17vXNbms5lTkVWQDDcY-5P1hL8INI86wmhN6uCHdN8KrAH8&_nc_ohc=Lco99cJgTqoQ7kNvwHk2ITS&_nc_oc=AdokVLmFoO1G2I5nvN7H8I_DZcqkEtq48wxufMyBFEpEJA2_PFRK3Fj0iiCshHR6Krg&_nc_zt=23&_nc_ht=scontent.fcrk3-4.fna&_nc_gid=SiKlmWjgDXiPxTI8qnYzqQ&_nc_ss=7a3a8&oh=00_Af2vWCJTEtj8uXCinfxB2z0A7hj88KWZHvY9JoKs5ryB0A&oe=69E8BE46" 
+                             alt="No.1 in Guimba" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-60"></div>
+                        <div class="absolute top-4 right-4 glass px-3 py-1 rounded-full text-xs font-medium text-accent-purple">
+                            Guimba no.1
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-white group-hover:text-accent-cyan transition-colors">Guimba no.1</h3>
+                        <p class="text-gray-300 text-sm mb-4 line-clamp-2">
+                            Number one in Guimba.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">JavaScript</span>
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">Chart.js</span>
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">Tailwind</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="flex-1 text-center py-2 rounded-full bg-accent-cyan/20 text-accent-cyan text-sm font-medium hover:bg-accent-cyan/30 transition-colors">
+                                <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                            </a>
+                            <a href="#" class="flex-1 text-center py-2 rounded-full glass text-gray-200 text-sm font-medium hover:bg-white/10 transition-colors">
+                                <i class="fab fa-github mr-2"></i>Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl overflow-hidden group reveal">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://scontent.fcrk3-2.fna.fbcdn.net/v/t39.30808-6/672683113_122122094037196865_5800600059270984416_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeEEgIA8PBQnWVHIWHBC2fIvfdsluhx7Vql92yW6HHtWqTj2gv2N30ePvzf4_quINSdiGgVKk0VVsOxeawsNTKTb&_nc_ohc=9-kj0IX98E8Q7kNvwF4EPTe&_nc_oc=Adobi9KmL29i9fWM9-csjnZy9Q5mqbV2dHQ4I7U2B2O_M7_k7CtHqvkMeaqb6u8S7JI&_nc_zt=23&_nc_ht=scontent.fcrk3-2.fna&_nc_gid=rCoopiVRPKa8lyRt1szyZw&_nc_ss=7a3a8&oh=00_Af0eFCOQ0Uomc9_Nt4PjNy7N46YvQUULNDDWM0skr6HU_w&oe=69E8B8FC" 
+                             alt="No.1 Bacayao" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-60"></div>
+                        <div class="absolute top-4 right-4 glass px-3 py-1 rounded-full text-xs font-medium text-accent-pink">
+                            Bacayao no.1
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-white group-hover:text-accent-pink transition-colors">No.1 Bacayao</h3>
+                        <p class="text-gray-300 text-sm mb-4 line-clamp-2">
+                            Number one ling in bacayao.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">Vue.js</span>
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">Firebase</span>
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">Pinia</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="flex-1 text-center py-2 rounded-full bg-accent-pink/20 text-accent-pink text-sm font-medium hover:bg-accent-pink/30 transition-colors">
+                                <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                            </a>
+                            <a href="#" class="flex-1 text-center py-2 rounded-full glass text-gray-200 text-sm font-medium hover:bg-white/10 transition-colors">
+                                <i class="fab fa-github mr-2"></i>Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl overflow-hidden group reveal">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://scontent.fcrk3-4.fna.fbcdn.net/v/t39.30808-6/674365679_122122093125196865_5413602545082291226_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeHgGj5HVIbSJkQ4pQKe-zlE0PIAqrAvgF7Q8gCqsC-AXhd63FpPjDvTc7KL1lYeW_xO7ZA42-xdv9K4wVWhg7sS&_nc_ohc=M4QxJjD8c6QQ7kNvwFOAqVd&_nc_oc=AdqdHPgTCttjTlY0oFFf6Txl3Rr-e8js-NVDI4Pp2mj4ThiOkGjXQ16RDbMoLK-VCm8&_nc_zt=23&_nc_ht=scontent.fcrk3-4.fna&_nc_gid=XVSxnyHT7BkL-5caFLgbWA&_nc_ss=7a3a8&oh=00_Af1fUv0fZyTuycNtbTr9Gl5UEUNW8ACCjsARBFvb8JpLvw&oe=69E89C2B" 
+                             alt="Mobile Legend Bang Bang" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-60"></div>
+                        <div class="absolute top-4 right-4 glass px-3 py-1 rounded-full text-xs font-medium text-accent-cyan">
+                            Pro
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-white group-hover:text-accent-cyan transition-colors">Mobile Legend Acoount</h3>
+                        <p class="text-gray-300 text-sm mb-4 line-clamp-2">
+                            Batak MagMobile Legend.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">JavaScript</span>
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">Pro Player</span>
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">Bagsak</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="flex-1 text-center py-2 rounded-full bg-accent-cyan/20 text-accent-cyan text-sm font-medium hover:bg-accent-cyan/30 transition-colors">
+                                <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                            </a>
+                            <a href="#" class="flex-1 text-center py-2 rounded-full glass text-gray-200 text-sm font-medium hover:bg-white/10 transition-colors">
+                                <i class="fab fa-github mr-2"></i>Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl overflow-hidden group reveal">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://scontent.fcrk3-2.fna.fbcdn.net/v/t39.30808-6/674586524_122122096347196865_7346833485155329401_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeFl5SgVkQUUsl96fBoSI08KWptuQwNZDcZam25DA1kNxiXeieBwOTI-LrMpE8t3xYcAgi9u4I3msaOrlxWPVyfC&_nc_ohc=pAOABCCl488Q7kNvwElEyaQ&_nc_oc=AdoBil_TSUNRmVhUZR-bwf4IcHewJlr8vjoLowGJJ9ioLqxaqfc4sHGB56K6CYoXh74&_nc_zt=23&_nc_ht=scontent.fcrk3-2.fna&_nc_gid=E3og4_cWh_TA-TrWCOGqsQ&_nc_ss=7a3a8&oh=00_Af3HO9mw29uwxEOzSOmeREg-hfMOKoGv5VcR1OoCguNM9g&oe=69E8CB3F" 
+                             alt="Portfolio Website" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-60"></div>
+                        <div class="absolute top-4 right-4 glass px-3 py-1 rounded-full text-xs font-medium text-accent-purple">
+                            HTML/CSS
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-white group-hover:text-accent-purple transition-colors">Portfolio Website</h3>
+                        <p class="text-gray-300 text-sm mb-4 line-clamp-2">
+                            Personal portfolio with modern glassmorphism design, smooth animations, and responsive layout.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">HTML5</span>
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">Tailwind</span>
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">GSAP</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="flex-1 text-center py-2 rounded-full bg-accent-purple/20 text-accent-purple text-sm font-medium hover:bg-accent-purple/30 transition-colors">
+                                <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                            </a>
+                            <a href="#" class="flex-1 text-center py-2 rounded-full glass text-gray-200 text-sm font-medium hover:bg-white/10 transition-colors">
+                                <i class="fab fa-github mr-2"></i>Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl overflow-hidden group reveal">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://scontent.fcrk3-2.fna.fbcdn.net/v/t39.30808-6/672682909_122122094781196865_8283585580500450116_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeGe3jarXrypYTfcQdxVqNBOJ_bB9SPbcW4n9sH1I9txbsgkNbr3yQGy8NKTM18WWHlFnkjObXFx3HQShq0Qh1rD&_nc_ohc=J8fXIwS__5QQ7kNvwH28IfX&_nc_oc=AdprJYESZug9sCI9DoeqBNS-J2g_fxD13cXn3SjzrE8UnXyWTc3fVOE4Dy00nJNMT90&_nc_zt=23&_nc_ht=scontent.fcrk3-2.fna&_nc_gid=4IiRL6IAhjS2nnNy0bNrQg&_nc_ss=7a3a8&oh=00_Af24eCCS3W8_NOGgpB3oCGPT35uHujc5wOsOFQhD05d9JA&oe=69E898FA" 
+                             alt="Server No.2" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-60"></div>
+                        <div class="absolute top-4 right-4 glass px-3 py-1 rounded-full text-xs font-medium text-accent-pink">
+                            Server No.2
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-white group-hover:text-accent-pink transition-colors">Server No.2</h3>
+                        <p class="text-gray-300 text-sm mb-4 line-clamp-2">
+                            Number two in Mobile Legend Server.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">Next.js</span>
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">Prisma</span>
+                            <span class="px-3 py-1 glass rounded-full text-xs text-gray-200">PostgreSQL</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="flex-1 text-center py-2 rounded-full bg-accent-pink/20 text-accent-pink text-sm font-medium hover:bg-accent-pink/30 transition-colors">
+                                <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                            </a>
+                            <a href="#" class="flex-1 text-center py-2 rounded-full glass text-gray-200 text-sm font-medium hover:bg-white/10 transition-colors">
+                                <i class="fab fa-github mr-2"></i>Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 reveal">
+                <a href="#" class="inline-flex items-center px-8 py-4 glass rounded-full font-semibold text-white hover:bg-white/10 transition-all border border-white/20 group">
+                    View All Projects
+                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative py-24 px-6 z-10 overflow-hidden">
+        <div class="anime-bg">
+            <img src="https://wallpapers.com/images/high/ling-ml-serene-plume-collector-skin-wlvttwwt8hoqgbi2.jpg" 
+                 alt="">
+            <div class="absolute inset-0 bg-dark-900/80"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 drop-shadow-lg">Get In <span class="gradient-text">Touch</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-accent-purple to-accent-cyan mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto drop-shadow">Have a project in mind? Let's work together to create something amazing.</p>
+            </div>
+
+            <div class="glass-strong rounded-3xl p-8 md:p-12 reveal">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6 text-white drop-shadow">Contact Information</h3>
+                        <p class="text-gray-200 mb-8 drop-shadow">
+                            I'm currently available for freelance work and open to full-time opportunities. 
+                            Feel free to reach out if you have any questions or just want to say hi!
+                        </p>
+
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4 group">
+                                <div class="w-12 h-12 rounded-full glass flex items-center justify-center group-hover:border-accent-purple/50 transition-colors">
+                                    <i class="fas fa-envelope text-accent-purple"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-300">Email</p>
+                                    <a href="mailto:marc.herbas@email.com" class="text-white hover:text-accent-purple transition-colors">marc.herbas@email.com</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-4 group">
+                                <div class="w-12 h-12 rounded-full glass flex items-center justify-center group-hover:border-accent-cyan/50 transition-colors">
+                                    <i class="fas fa-phone text-accent-cyan"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-300">Phone</p>
+                                    <a href="tel:09519469151" class="text-white hover:text-accent-cyan transition-colors">09519469151</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-4 group">
+                                <div class="w-12 h-12 rounded-full glass flex items-center justify-center group-hover:border-accent-purple/50 transition-colors">
+                                    <i class="fas fa-map-marker-alt text-accent-purple"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-300">Location</p>
+                                    <p class="text-white">Guimba, Nueva Ecija</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-4 group">
+                                <div class="w-12 h-12 rounded-full glass flex items-center justify-center group-hover:border-accent-pink/50 transition-colors">
+                                    <i class="fas fa-clock text-accent-pink"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-300">Availability</p>
+                                    <p class="text-white">Open to Work</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex space-x-4">
+                            <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-accent-purple/20 hover:border-accent-purple/50 transition-all">
+                                <i class="fab fa-github text-white"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-accent-cyan/20 hover:border-accent-cyan/50 transition-all">
+                                <i class="fab fa-linkedin text-white"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-accent-pink/20 hover:border-accent-pink/50 transition-all">
+                                <i class="fab fa-twitter text-white"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-white/20 hover:border-white/50 transition-all">
+                                <i class="fab fa-dribbble text-white"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <form id="contact-form" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Name</label>
+                                <input type="text" 
+                                       class="w-full px-4 py-3 rounded-xl bg-dark-800/50 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-accent-purple/50 focus:ring-1 focus:ring-accent-purple/50 transition-all"
+                                       placeholder="Russel Herbas">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                                <input type="email" 
+                                       class="w-full px-4 py-3 rounded-xl bg-dark-800/50 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-accent-purple/50 focus:ring-1 focus:ring-accent-purple/50 transition-all"
+                                       placeholder="russel@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                                <textarea rows="4" 
+                                          class="w-full px-4 py-3 rounded-xl bg-dark-800/50 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-accent-purple/50 focus:ring-1 focus:ring-accent-purple/50 transition-all resize-none"
+                                          placeholder="Tell me about your project..."></textarea>
+                            </div>
+                            <button type="submit" 
+                                    class="w-full py-4 bg-gradient-to-r from-accent-purple to-accent-cyan rounded-xl font-semibold text-white hover:opacity-90 transition-opacity glow-purple">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative py-8 px-6 border-t border-white/5 z-10 bg-dark-900">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-500 text-sm mb-4 md:mb-0">
+                &copy; 2024 Marc Russel P. Herbas. All rights reserved.
+            </p>
+            <p class="text-gray-600 text-sm font-mono">
+                Built with <i class="fas fa-heart text-accent-pink mx-1"></i> and Tailwind CSS
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
